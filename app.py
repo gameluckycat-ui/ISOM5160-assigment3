@@ -148,6 +148,40 @@ def classify_text(classifier, text):
     return display_label, score
 
 
+def display_result(label, score):
+    """
+    Display a color-coded, plain-English classification result with an
+    actionable recommendation for non-technical readers.
+
+    Parameters:
+        label (str): Standardized prediction ('benign' or 'payload').
+        score (float): Confidence score between 0.0 and 1.0.
+
+    Returns:
+        None
+    """
+    confidence_pct = f"{score:.2%}"
+
+    if label == "payload":
+        st.error(
+            f"🚨 **DANGER — Potential Web Attack Detected (Payload)**\n\n"
+            f"**Confidence:** {confidence_pct}\n\n"
+            f"**Recommended action:** Treat this request as suspicious. "
+            f"Do not execute it directly; review the source or escalate to IT security."
+        )
+    else:
+        st.success(
+            f"✅ **SAFE — Normal Request (Benign)**\n\n"
+            f"**Confidence:** {confidence_pct}\n\n"
+            f"**Recommended action:** No obvious web-attack pattern was detected. "
+            f"Normal handling applies."
+        )
+
+    col1, col2 = st.columns(2)
+    col1.metric("Predicted Class", label.capitalize())
+    col2.metric("Confidence", confidence_pct)
+    st.progress(min(max(score, 0.0), 1.0))
+    
 def main():
     st.title("ISOM5160")
     st.write("Homework 3 — Web Attack Detection Fine Tuning")
@@ -189,9 +223,7 @@ def main():
                 )
             try:
                 label, score = classify_text(classifier, cleaned_text)
-                col1, col2 = st.columns(2)
-                col1.metric("Predicted Label", label)
-                col2.metric("Confidence Score", f"{score:.2%}")
+                display_result(label, score)
             except Exception as err:
                 st.error(f"Error running classification: {err}")
 
