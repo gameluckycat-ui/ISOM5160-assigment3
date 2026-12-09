@@ -149,17 +149,9 @@ def classify_text(classifier, text):
 
 
 def main():
-    """Render the Streamlit web-attack classification interface."""
-    print(f"ISOM5160 Homework 3 — Web-Attack App ({PATCH_NUMBER})")
-
-    st.set_page_config(
-        page_title="Web-Attack Detector",
-        page_icon="🛡️",
-        layout="centered",
-    )
-
     st.title("ISOM5160")
-    st.write("Homework 3 — Web-Attack Request & Log Classifier")
+    st.write("Homework 3 — Web Attack Detection Fine Tuning")
+    st.write(f"Patch: {PATCH_NUMBER}")
     st.write(f"Student ID: {STUDENT_ID}")
     st.write(f"Model: {MODEL_ID}")
     st.info(PROTOTYPE_NOTE)
